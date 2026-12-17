@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.solance.example/configuration.schema.json",
+  "title": "Solance layered configuration",
+  "description": "Schema version 1. A layer may contain any subset of sections. See docs/api/configuration-api.md for precedence, scope and merge rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional editor hint. Ignored by the loader."
+    },
+    "version": {
+      "const": 1,
+      "description": "Configuration schema version. Migrations handle older versions; newer versions are refused."
+    },
+    "privacy": { "$ref": "#/$defs/privacy" },
+    "ownership": { "$ref": "#/$defs/ownership" },
+    "appearance": { "$ref": "#/$defs/appearance" },
+    "layout": { "$ref": "#/$defs/layout" },
+    "startup": { "$ref": "#/$defs/startup" },
+    "extensions": { "$ref": "#/$defs/extensions" },
+    "search": { "$ref": "#/$defs/search" },
+    "developer": { "$ref": "#/$defs/developer" }
+  },
+  "$defs": {
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "enum": ["standard", "strict", "custom"],
+          "description": "Privacy preset. Editing a preset-controlled field changes this to custom.",
+          "x-solance-scopes": ["global", "profile"]
+        },
+        "tracker_protection": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile", "site"],
+          "properties": {
+            "mode": { "enum": ["off", "standard", "strict"] },
+            "list_source": { "enum": ["bundled", "none"] },
+            "allow_remote_updates": { "type": "boolean" }
+          }
+        },
+        "third_party_storage": {
+          "enum": ["allow", "partition", "block"],
+          "description": "Policy for cookies and third-party storage. partition isolates by top-level site.",
+          "x-solance-scopes": ["global", "profile", "site"]
+        },
+        "fingerprinting_protection": {
+          "enum": ["off", "standard", "strict"],
+          "description": "Fingerprinting reduction policy. This is not a guarantee of resistance.",
+          "x-solance-scopes": ["global", "profile", "site"]
+        },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "default_behavior": { "enum": ["prompt", "deny"] },
+            "block_third_party_prompts": { "type": "boolean" },
+            "remember_grants": { "type": "boolean" }
+          }
+        },
+        "referrer": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile", "site"],
+          "properties": {
+            "policy": {
+              "enum": [
+                "no-referrer",
+                "no-referrer-when-downgrade",
+                "origin",
+                "origin-when-cross-origin",
+                "same-origin",
+                "strict-origin",
+                "strict-origin-when-cross-origin",
+                "unsafe-url"
+              ]
+            }
+          }
+        },
+        "dns": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "mode": { "enum": ["system", "doh"] },
+            "resolver_url": {
+              "type": ["string", "null"],
+              "format": "uri",
+              "description": "Required in the effective configuration when mode is doh. No resolver is preselected."
+            }
+          }
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "dns_prefetch": { "type": "boolean" },
+            "preconnect": { "type": "boolean" },
+            "link_prefetch": { "type": "boolean" }
+          }
+        },
+        "https_first": {
+          "type": "boolean",
+          "description": "Try HTTPS before HTTP and ask before downgrade.",
+          "x-solance-scopes": ["global", "profile", "site"]
+        },
+        "safe_browsing": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "mode": { "enum": ["off", "remote"] },
+            "provider": {
+              "type": ["string", "null"],
+              "description": "Disclosed provider identifier when mode is remote."
+            }
+          }
+        },
+        "telemetry": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "mode": {
+              "enum": ["off", "local", "remote-explicit"],
+              "description": "remote-explicit is not implemented and must never be activated silently."
+            }
+          }
+        },
+        "crash_reports": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "mode": { "enum": ["off", "ask"] }
+          }
+        },
+        "search_suggestions": {
+          "type": "boolean",
+          "x-solance-scopes": ["global", "profile"]
+        },
+        "clear_on_exit": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "categories": {
+              "type": "array",
+              "uniqueItems": true,
+              "maxItems": 7,
+              "items": {
+                "enum": ["cache", "cookies", "history", "downloads", "form_data", "site_data", "sessions"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile_root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "description": "'default' selects the platform profile root; other values are validated by the platform module.",
+          "x-solance-scopes": ["global", "profile"]
+        },
+        "encryption": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "at_rest": { "enum": ["off", "os-keychain"] }
+          }
+        },
+        "sync": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solance-scopes": ["global", "profile"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "'none' means no provider. An enabled sync requires a configured non-none provider."
+            }
+          }
+        }
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-solance-scopes": ["global", "profile", "workspace"],
+      "properties": {
+        "theme": {
+          "type": "string",
+          "pattern": "^(system|[a-z0-9]+(\\.[a-z0-9][a-z0-9-]*)+)$"
+        },
+        "colour_scheme": { "enum": ["system", "light", "dark"] },
+        "animations": { "enum": ["system", "reduced", "none"] }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-solance-scopes": ["global", "profile", "workspace"],
+      "properties": {
+        "density": { "enum": ["comfortable", "compact"] },
+        "tabs_position": { "enum": ["top", "bottom", "left", "right"] },
+        "sidebar": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "side": { "enum": ["left", "right"] }
+          }
+        },
+        "toolbar_layout": {
+          "type": "string",
+          "pattern": "^(default|[a-z0-9]+(\\.[a-z0-9][a-z0-9-]*)+)$"
+        }
+      }
+    },
+    "startup": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-solance-scopes": ["global", "profile"],
+      "properties": {
+        "restore_session": { "enum": ["ask", "always", "never"] }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-solance-scopes": ["global", "profile"],
+      "properties": {
+        "local_install": { "type": "boolean" },
+        "third_party_sources": { "type": "boolean" },
+        "confirm_permission_changes": { "type": "boolean" }
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-solance-scopes": ["global", "profile"],
+      "properties": {
+        "provider": {
+          "type": ["string", "null"],
+          "description": "null means no remote provider is selected."
+        }
+      }
+    },
+    "developer": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-solance-scopes": ["global", "profile"],
+      "properties": {
+        "diagnostics": { "enum": ["off", "local"] }
+      }
+    }
+  }
+}

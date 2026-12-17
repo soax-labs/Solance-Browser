@@ -1,0 +1,37 @@
+name: Scaffold validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Layout and data validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install -r tools/validators/requirements.txt
+      - name: Validate layout, READMEs, schemas and links
+        run: python tools/validators/validate_scaffold.py
+
+  cmake-foundation:
+    name: CMake configure-only foundation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install -r tools/validators/requirements.txt
+      - name: Configure host foundation without Gecko
+        run: cmake -S . -B out/build/ci -DSOLANCE_ENABLE_GECKO=OFF -DBUILD_TESTING=ON
+      - name: Run scaffold test through CTest
+        run: ctest --test-dir out/build/ci --output-on-failure

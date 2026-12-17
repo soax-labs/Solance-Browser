@@ -1,0 +1,85 @@
+{
+  "$schema": "../schemas/configuration.schema.json",
+  "version": 1,
+  "privacy": {
+    "preset": "standard",
+    "tracker_protection": {
+      "mode": "standard",
+      "list_source": "bundled",
+      "allow_remote_updates": false
+    },
+    "third_party_storage": "partition",
+    "fingerprinting_protection": "standard",
+    "permissions": {
+      "default_behavior": "prompt",
+      "block_third_party_prompts": true,
+      "remember_grants": true
+    },
+    "referrer": {
+      "policy": "strict-origin-when-cross-origin"
+    },
+    "dns": {
+      "mode": "system",
+      "resolver_url": null
+    },
+    "network": {
+      "dns_prefetch": false,
+      "preconnect": false,
+      "link_prefetch": false
+    },
+    "https_first": true,
+    "safe_browsing": {
+      "mode": "off",
+      "provider": null
+    },
+    "telemetry": {
+      "mode": "off"
+    },
+    "crash_reports": {
+      "mode": "off"
+    },
+    "search_suggestions": false,
+    "clear_on_exit": {
+      "enabled": false,
+      "categories": []
+    }
+  },
+  "ownership": {
+    "profile_root": "default",
+    "encryption": {
+      "at_rest": "off"
+    },
+    "sync": {
+      "enabled": false,
+      "provider": "none"
+    }
+  },
+  "appearance": {
+    "theme": "system",
+    "colour_scheme": "system",
+    "animations": "system"
+  },
+  "layout": {
+    "density": "comfortable",
+    "tabs_position": "top",
+    "sidebar": {
+      "enabled": false,
+      "side": "left"
+    },
+    "toolbar_layout": "default"
+  },
+  "startup": {
+    "restore_session": "ask"
+  },
+  "extensions": {
+    "local_install": true,
+    "third_party_sources": false,
+    "confirm_permission_changes": true
+  },
+  "search": {
+    "provider": null
+  },
+  "developer": {
+    "diagnostics": "off"
+  }
+}

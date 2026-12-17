@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.solance.example/privacy-preset.schema.json",
+  "title": "Solance shipped privacy presets",
+  "description": "Schema version 1. Presets expand into privacy configuration keys; fields not listed here keep their documented defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "presets"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "presets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/preset" }
+    }
+  },
+  "$defs": {
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "tracker_protection",
+        "third_party_storage",
+        "fingerprinting_protection",
+        "referrer_policy",
+        "https_first",
+        "dns_mode",
+        "safe_browsing_mode",
+        "telemetry_mode",
+        "search_suggestions",
+        "crash_reports_mode"
+      ],
+      "properties": {
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "tracker_protection": { "enum": ["off", "standard", "strict"] },
+        "third_party_storage": { "enum": ["allow", "partition", "block"] },
+        "fingerprinting_protection": { "enum": ["off", "standard", "strict"] },
+        "referrer_policy": {
+          "enum": [
+            "no-referrer",
+            "no-referrer-when-downgrade",
+            "origin",
+            "origin-when-cross-origin",
+            "same-origin",
+            "strict-origin",
+            "strict-origin-when-cross-origin",
+            "unsafe-url"
+          ]
+        },
+        "https_first": { "type": "boolean" },
+        "dns_mode": { "enum": ["system", "doh"] },
+        "safe_browsing_mode": { "enum": ["off", "remote"] },
+        "telemetry_mode": { "enum": ["off", "local", "remote-explicit"] },
+        "search_suggestions": { "type": "boolean" },
+        "crash_reports_mode": { "enum": ["off", "ask"] }
+      }
+    }
+  }
+}

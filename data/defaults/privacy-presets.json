@@ -1,0 +1,32 @@
+{
+  "$schema": "../schemas/privacy-preset.schema.json",
+  "version": 1,
+  "presets": {
+    "standard": {
+      "description": "Balanced baseline: block known trackers, isolate third-party storage, reduce common fingerprinting surfaces, ask for permissions and keep remote services off.",
+      "tracker_protection": "standard",
+      "third_party_storage": "partition",
+      "fingerprinting_protection": "standard",
+      "referrer_policy": "strict-origin-when-cross-origin",
+      "https_first": true,
+      "dns_mode": "system",
+      "safe_browsing_mode": "off",
+      "telemetry_mode": "off",
+      "search_suggestions": false,
+      "crash_reports_mode": "off"
+    },
+    "strict": {
+      "description": "Stronger isolation and less referrer detail. Expect more broken sites. Remote services and telemetry stay off. This is not anonymity.",
+      "tracker_protection": "strict",
+      "third_party_storage": "block",
+      "fingerprinting_protection": "strict",
+      "referrer_policy": "same-origin",
+      "https_first": true,
+      "dns_mode": "system",
+      "safe_browsing_mode": "off",
+      "telemetry_mode": "off",
+      "search_suggestions": false,
+      "crash_reports_mode": "off"
+    }
+  }
+}

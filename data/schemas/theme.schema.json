@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.solance.example/theme.schema.json",
+  "title": "Solance theme package manifest",
+  "description": "Schema version 1 for a declarative theme. Themes contain tokens and local assets only: no scripts, remote URLs or executable content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "name", "appearance"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9][a-z0-9-]*)+$",
+      "description": "Stable reverse-DNS-style theme identifier controlled by the author."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "license": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "appearance": { "$ref": "#/$defs/appearance" },
+    "assets": { "$ref": "#/$defs/assets" }
+  },
+  "$defs": {
+    "colour": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+    },
+    "assetPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]+$",
+      "description": "Relative path inside the package. Absolute paths, traversal and remote URLs are forbidden."
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base"],
+      "properties": {
+        "base": { "enum": ["light", "dark"] },
+        "colours": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "background": { "$ref": "#/$defs/colour" },
+            "surface": { "$ref": "#/$defs/colour" },
+            "text": { "$ref": "#/$defs/colour" },
+            "text_muted": { "$ref": "#/$defs/colour" },
+            "accent": { "$ref": "#/$defs/colour" },
+            "accent_text": { "$ref": "#/$defs/colour" },
+            "border": { "$ref": "#/$defs/colour" },
+            "danger": { "$ref": "#/$defs/colour" },
+            "warning": { "$ref": "#/$defs/colour" },
+            "success": { "$ref": "#/$defs/colour" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "font_family": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "monospace_family": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "base_size_px": { "type": "number", "minimum": 10, "maximum": 32 }
+          }
+        },
+        "radii": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "small": { "type": "integer", "minimum": 0, "maximum": 64 },
+            "medium": { "type": "integer", "minimum": 0, "maximum": 64 },
+            "large": { "type": "integer", "minimum": 0, "maximum": 64 }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "duration_scale": { "type": "number", "minimum": 0, "maximum": 2 },
+            "reduced_motion": { "enum": ["system", "always"] }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fonts": { "type": "array", "uniqueItems": true, "maxItems": 32, "items": { "$ref": "#/$defs/assetPath" } },
+        "images": { "type": "array", "uniqueItems": true, "maxItems": 64, "items": { "$ref": "#/$defs/assetPath" } },
+        "icons": { "type": "array", "uniqueItems": true, "maxItems": 128, "items": { "$ref": "#/$defs/assetPath" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "version": 1,
+  "id": "org.example.theme.template",
+  "name": "Theme Template",
+  "author": "Replace with the author name",
+  "description": "A minimal editable theme. Copy this directory, change the id and tokens, then install it locally.",
+  "license": "MPL-2.0",
+  "appearance": {
+    "base": "dark",
+    "colours": {
+      "background": "#17191f",
+      "surface": "#20232b",
+      "text": "#f2f4f8",
+      "text_muted": "#b8bfcc",
+      "accent": "#7fb2ff",
+      "accent_text": "#0d1626",
+      "border": "#3a4150",
+      "danger": "#ff7b7b",
+      "warning": "#ffc66d",
+      "success": "#7bd88f"
+    },
+    "typography": {
+      "base_size_px": 14
+    },
+    "radii": {
+      "small": 4,
+      "medium": 8,
+      "large": 12
+    },
+    "motion": {
+      "duration_scale": 1,
+      "reduced_motion": "system"
+    }
+  },
+  "assets": {
+    "fonts": [],
+    "images": [],
+    "icons": []
+  }
+}

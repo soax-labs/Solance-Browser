@@ -1,0 +1,57 @@
+# Build output. `build/` is source code; compiled output goes to `out/`.
+/out/
+/build/out/
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+
+# Gecko is not vendored. Keep local checkouts and overlays out of commits.
+/gecko/
+/third_party/gecko/
+/overlay/
+*.patch.rej
+*.orig
+
+# Local browser data, profiles and secrets must never be committed.
+/profiles/
+/local-profiles/
+*.key
+*.pem
+*.p12
+*.pfx
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+cookies.sqlite
+key4.db
+logins.json
+
+# Logs and crash data
+*.log
+/crash-reports/
+/minidumps/
+
+# Python development tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node/frontend tooling, when introduced
+node_modules/
+.npm/
+*.tsbuildinfo
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
